@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Traversal Demo Tool</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-top">
+                <h1><i class="fas fa-tree"></i> <span data-i18n="title">Tree Traversal Demo Tool</span></h1>
+                <div class="language-selector">
+                    <select id="languageSelect" class="lang-select">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="es">🇪🇸 Español</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="de">🇩🇪 Deutsch</option>
+                        <option value="it">🇮🇹 Italiano</option>
+                        <option value="pt">🇵🇹 Português</option>
+                        <option value="zh">🇨🇳 中文</option>
+                        <option value="ja">🇯🇵 日本語</option>
+                        <option value="ko">🇰🇷 한국어</option>
+                        <option value="hi">🇮🇳 हिन्दी</option>
+                        <option value="ar">🇸🇦 العربية</option>
+                        <option value="ru">🇷🇺 Русский</option>
+                    </select>
+                </div>
+            </div>
+            <p class="subtitle" data-i18n="subtitle">Interactive visualization of DFS, BFS, and tree metrics based on Graph Theory principles</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="section">
+                    <h3><i class="fas fa-cog"></i> <span data-i18n="treeControls">Tree Controls</span></h3>
+                    <div class="button-group">
+                        <button id="addNode" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> <span data-i18n="addNode">Add Node</span>
+                        </button>
+                        <button id="clearTree" class="btn btn-secondary">
+                            <i class="fas fa-trash"></i> <span data-i18n="clearTree">Clear Tree</span>
+                        </button>
+                        <button id="randomTree" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> <span data-i18n="randomTree">Random Tree</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-play"></i> <span data-i18n="traversalAlgorithms">Traversal Algorithms</span></h3>
+                    <div class="button-group">
+                        <button id="dfsPreorder" class="btn btn-algorithm">
+                            <i class="fas fa-arrow-down"></i> <span data-i18n="dfsPreorder">DFS Pre-order</span>
+                        </button>
+                        <button id="dfsInorder" class="btn btn-algorithm">
+                            <i class="fas fa-arrow-right"></i> <span data-i18n="dfsInorder">DFS In-order</span>
+                        </button>
+                        <button id="dfsPostorder" class="btn btn-algorithm">
+                            <i class="fas fa-arrow-up"></i> <span data-i18n="dfsPostorder">DFS Post-order</span>
+                        </button>
+                        <button id="bfs" class="btn btn-algorithm">
+                            <i class="fas fa-expand"></i> <span data-i18n="bfs">BFS</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-chart-bar"></i> <span data-i18n="treeMetrics">Tree Metrics</span></h3>
+                    <div class="metrics">
+                        <div class="metric">
+                            <span class="metric-label" data-i18n="height">Height:</span>
+                            <span id="treeHeight" class="metric-value">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label" data-i18n="depth">Depth:</span>
+                            <span id="treeDepth" class="metric-value">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label" data-i18n="nodes">Nodes:</span>
+                            <span id="nodeCount" class="metric-value">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label" data-i18n="leaves">Leaves:</span>
+                            <span id="leafCount" class="metric-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3><i class="fas fa-info-circle"></i> <span data-i18n="instructions">Instructions</span></h3>
+                    <div class="instructions">
+                        <p><strong data-i18n="click">Click</strong> <span data-i18n="clickDesc">on the canvas to add nodes</span></p>
+                        <p><strong data-i18n="drag">Drag</strong> <span data-i18n="dragDesc">nodes to reposition them</span></p>
+                        <p><strong data-i18n="select">Select</strong> <span data-i18n="selectDesc">traversal algorithm to visualize</span></p>
+                        <p><strong data-i18n="watch">Watch</strong> <span data-i18n="watchDesc">step-by-step traversal animation</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-area">
+                <canvas id="treeCanvas" width="800" height="600"></canvas>
+                <div class="traversal-info">
+                    <h3><i class="fas fa-list"></i> <span data-i18n="traversalPath">Traversal Path</span></h3>
+                    <div id="traversalPath" class="path-display" data-i18n="noTraversal">No traversal performed yet</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="algorithm-info">
+            <h3><i class="fas fa-book"></i> <span data-i18n="algorithmTheory">Algorithm Theory</span></h3>
+            <div class="info-tabs">
+                <button class="tab-btn active" data-tab="dfs" data-i18n="dfs">DFS</button>
+                <button class="tab-btn" data-tab="bfs" data-i18n="bfs">BFS</button>
+                <button class="tab-btn" data-tab="metrics" data-i18n="metrics">Metrics</button>
+            </div>
+            <div class="tab-content">
+                <div id="dfs" class="tab-pane active">
+                    <h4 data-i18n="depthFirstSearch">Depth-First Search (DFS)</h4>
+                    <p><strong data-i18n="preorder">Pre-order:</strong> <span data-i18n="preorderDesc">Root → Left subtree → Right subtree</span></p>
+                    <p><strong data-i18n="inorder">In-order:</strong> <span data-i18n="inorderDesc">Left subtree → Root → Right subtree</span></p>
+                    <p><strong data-i18n="postorder">Post-order:</strong> <span data-i18n="postorderDesc">Left subtree → Right subtree → Root</span></p>
+                    <p><strong data-i18n="timeComplexity">Time Complexity:</strong> <span data-i18n="timeComplexityDesc">O(V + E) where V = vertices, E = edges</span></p>
+                    <p><strong data-i18n="spaceComplexity">Space Complexity:</strong> <span data-i18n="spaceComplexityDesc">O(h) where h = height of tree</span></p>
+                </div>
+                <div id="bfs" class="tab-pane">
+                    <h4 data-i18n="breadthFirstSearch">Breadth-First Search (BFS)</h4>
+                    <p data-i18n="bfsDesc">Explores all nodes at the current depth before moving to the next level.</p>
+                    <p><strong data-i18n="timeComplexity">Time Complexity:</strong> <span data-i18n="bfsTimeComplexity">O(V + E)</span></p>
+                    <p><strong data-i18n="spaceComplexity">Space Complexity:</strong> <span data-i18n="bfsSpaceComplexity">O(w) where w = maximum width</span></p>
+                    <p><strong data-i18n="applications">Applications:</strong> <span data-i18n="bfsApplications">Level-order traversal, shortest path in unweighted graphs</span></p>
+                </div>
+                <div id="metrics" class="tab-pane">
+                    <h4 data-i18n="treeMetrics">Tree Metrics</h4>
+                    <p><strong data-i18n="height">Height:</strong> <span data-i18n="heightDesc">Length of path from root to deepest leaf</span></p>
+                    <p><strong data-i18n="depth">Depth:</strong> <span data-i18n="depthDesc">Length of path from root to a specific node</span></p>
+                    <p><strong data-i18n="nodes">Nodes:</strong> <span data-i18n="nodesDesc">Total number of vertices in the tree</span></p>
+                    <p><strong data-i18n="leaves">Leaves:</strong> <span data-i18n="leavesDesc">Nodes with no children</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="tree.js"></script>
+    <script src="app.js"></script>
+</body>
+</html> 

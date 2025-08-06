@@ -1,0 +1,43 @@
+{
+  "name": "tree-traversal-demo-tool",
+  "version": "1.0.0",
+  "description": "Interactive web-based visualization tool for exploring tree traversal algorithms and graph theory concepts",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "tree-traversal",
+    "graph-theory",
+    "algorithms",
+    "visualization",
+    "dfs",
+    "bfs",
+    "education",
+    "computer-science",
+    "data-structures"
+  ],
+  "author": "Adith (Sophomore Student)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tree-traversal-demo-tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/tree-traversal-demo-tool/issues"
+  },
+  "homepage": "https://github.com/yourusername/tree-traversal-demo-tool#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+} 
